@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V4 Company — Debriefing Monetização &amp; Plano de Ação Squads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@75..100,500;75..100,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FF2A1A;
+      --bg-depth: #3B0000;
+      --bg-deep-red: #A10F14;
+      --text-primary: #FFFFFF;
+      --text-muted: rgba(255,255,255,0.72);
+      --accent-gold: #FFD48A;
+      --accent-yellow: #FFF200;
+      --surface-glass: rgba(255,255,255,0.12);
+      --surface-glass-soft: rgba(255,255,255,0.08);
+      --surface-glass-strong: rgba(255,255,255,0.18);
+      --line: rgba(255,255,255,0.14);
+      --safe: #63D471;
+      --care: #FFD166;
+      --danger: #FF8A80;
+      --shadow: 0 18px 50px rgba(18,0,0,0.28);
+      --blur: 18px;
+      --radius-card: 28px;
+      --radius-table: 18px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      background: var(--bg-depth);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 5%, rgba(255, 42, 26, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 85% 85%, rgba(161, 15, 20, 0.45) 0%, transparent 60%),
+        var(--bg-depth);
+      z-index: -1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      background: rgba(59,0,0,0.88);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-divider { width: 1px; height: 22px; background: var(--line); }
+    .brand-title {
+      font-size: 12px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+    nav a {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent-gold); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 72px 48px 120px; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero { margin-bottom: 88px; animation: fadeUp 0.65s ease both; }
+    .hero-title {
+      font-size: clamp(34px, 6.5vw, 72px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      margin-bottom: 22px;
+    }
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.6;
+    }
+
+    section { margin-bottom: 88px; animation: fadeUp 0.65s ease both; }
+    .section-header { margin-bottom: 36px; }
+    .section-title {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .deliverable-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .deliverable-card:hover {
+      background: var(--surface-glass-strong);
+      transform: translateY(-2px);
+    }
+    .deliverable-card.active {
+      border-color: rgba(255,212,138,0.45);
+      background: rgba(255,212,138,0.07);
+    }
+    .deliverable-card.warn {
+      border-color: rgba(255,138,128,0.35);
+      background: rgba(255,138,128,0.06);
+    }
+
+    .deliverable-num {
+      font-size: 28px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .deliverable-name {
+      font-size: 15px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.01em;
+    }
+    .deliverable-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .badge-gold {
+      background: rgba(255,212,138,0.18);
+      color: var(--accent-gold);
+      border: 1px solid rgba(255,212,138,0.35);
+    }
+    .badge-safe {
+      background: rgba(99,212,113,0.15);
+      color: var(--safe);
+      border: 1px solid rgba(99,212,113,0.35);
+    }
+    .badge-warn {
+      background: rgba(255,138,128,0.15);
+      color: var(--danger);
+      border: 1px solid rgba(255,138,128,0.35);
+    }
+
+    .content-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 38px 42px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .content-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+    .content-card-title {
+      font-size: 26px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .content-card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .mix-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+    .mix-chip {
+      padding: 14px 20px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      text-align: center;
+      min-width: 100px;
+    }
+    .mix-chip strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .mix-chip span {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .plan-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .plan-card.featured {
+      border-color: rgba(255,212,138,0.4);
+      background: rgba(255,212,138,0.07);
+    }
+    .plan-card.invictus {
+      border-color: rgba(99,212,113,0.35);
+      background: rgba(99,212,113,0.05);
+    }
+    .plan-card.exclusive {
+      border-color: rgba(255,242,0,0.25);
+      background: rgba(255,242,0,0.04);
+    }
+
+    .plan-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+    .plan-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .plan-card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .plan-price {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .plan-period {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .plan-features li span.icon { color: var(--safe); flex-shrink: 0; margin-top: 1px; }
+    .plan-features li span.warn { color: var(--danger); }
+
+    .scope-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scope-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    .scope-list li span.icon { color: var(--safe); flex-shrink: 0; margin-top: 1px; }
+    .scope-list li span.arrow { color: var(--accent-gold); flex-shrink: 0; }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-table);
+      border: 1px solid var(--line);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--line);
+    }
+    table.data-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text-primary);
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tr:hover td { background: rgba(255,255,255,0.04); }
+    table.data-table .num { font-weight: 700; color: var(--accent-gold); }
+    table.data-table .muted { color: var(--text-muted); font-size: 12px; }
+
+    .funnel { display: flex; flex-direction: column; gap: 10px; }
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 60px;
+      align-items: center;
+      gap: 16px;
+    }
+    .funnel-label { font-size: 12px; color: var(--text-muted); }
+    .funnel-bar-wrap {
+      height: 32px;
+      background: var(--surface-glass-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .funnel-bar {
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,42,26,0.7), rgba(255,212,138,0.5));
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 40px;
+    }
+    .funnel-pct { font-size: 13px; font-weight: 700; color: var(--accent-gold); text-align: right; }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-week {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      padding-top: 2px;
+    }
+    .timeline-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .timeline-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .legend-box {
+      border-color: rgba(255,212,138,0.35);
+      background: rgba(255,212,138,0.06);
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+    }
+    .legend-item dt {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+    .legend-item dd {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .funnel-pipeline {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0 16px;
+    }
+    .funnel-step {
+      flex: 1;
+      min-width: 120px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      padding: 16px 14px;
+      text-align: center;
+      position: relative;
+    }
+    .funnel-step.result {
+      border-color: rgba(255,212,138,0.45);
+      background: rgba(255,212,138,0.08);
+    }
+    .funnel-step-num {
+      font-size: 28px;
+      font-weight: 700;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .funnel-step-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .funnel-arrow {
+      display: flex;
+      align-items: center;
+      color: rgba(255,212,138,0.5);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .funnel-rates {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .funnel-rates strong { color: var(--accent-gold); }
+
+    .scenario-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .scenario-tag.hist { background: rgba(255,255,255,0.1); color: var(--text-muted); border: 1px solid var(--line); }
+    .scenario-tag.ref { background: rgba(99,212,113,0.12); color: var(--safe); border: 1px solid rgba(99,212,113,0.35); }
+    .scenario-tag.cons { background: rgba(255,212,138,0.15); color: var(--accent-gold); border: 1px solid rgba(255,212,138,0.4); }
+
+    .plan-card.recommended {
+      border-color: rgba(255,212,138,0.55);
+      background: rgba(255,212,138,0.1);
+      box-shadow: 0 0 0 1px rgba(255,212,138,0.2), var(--shadow);
+    }
+
+    .sep { height: 1px; background: var(--line); margin-bottom: 88px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer p {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .deliverables-grid { grid-template-columns: 1fr 1fr; }
+      .plans-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 14px 22px; }
+      nav { display: none; }
+      main { padding: 44px 22px 72px; }
+      .deliverables-grid { grid-template-columns: 1fr; }
+      .legend-grid { grid-template-columns: 1fr; }
+      .content-card { padding: 26px 22px; }
+      .plan-card { padding: 26px 22px; }
+      .funnel-row { grid-template-columns: 1fr; gap: 6px; }
+      .funnel-pipeline { flex-direction: column; }
+      .funnel-arrow { justify-content: center; transform: rotate(90deg); }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-mark">
+      <svg fill="white" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 20"><path fill="#fff" d="M33.023 3.575c-2.001.003-3.093 1.21-3.09 3.32l.008 6.858c.003 2.11 1.098 3.315 3.1 3.312 2-.003 3.092-1.21 3.09-3.32l-.009-6.858c-.003-2.11-1.097-3.315-3.099-3.312zm.015 11.606c-.649.001-1.057-.356-1.058-1.298l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.009 7.122c.001.942-.407 1.3-1.055 1.301zm-6.1-3.176l.002 1.884c.001.942-.406 1.282-1.055 1.283-.648 0-1.056-.338-1.058-1.28l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.002 1.413 1.927-.002-.002-1.281c-.002-2.11-1.041-3.315-3.043-3.313-2 .003-3.037 1.21-3.034 3.32l.008 6.859c.003 2.11 1.042 3.314 3.043 3.312 2.002-.003 3.038-1.21 3.035-3.32l-.002-1.752-1.927.002zM13.055 6.352L8.68 10.813c-.06.062-.017.166.067.166l4.382-.006a.096.096 0 00.096-.097l-.006-4.456c0-.087-.103-.13-.163-.068zm5.862 7.88l-2.687.004a.035.035 0 00-.035.035l.004 2.879c0 .02-.015.035-.035.035l-3.01.004a.035.035 0 01-.034-.035l-.004-2.879a.035.035 0 00-.034-.035l-8.796.012a.141.141 0 01-.14-.142l-.003-2.624v-.004a.795.795 0 01.223-.588l8.758-8.928a.035.035 0 01.025-.01l2.846-.004c.005 0 .009.001.014.003a.367.367 0 01.216.348l.01 8.677c0 .019.017.035.036.035l2.641-.004a.035.035 0 00.035-.035l-.011-8.5c-.002-1.364-1.1-2.478-2.442-2.476L4.18.016a.035.035 0 00-.034.036l.008 6.856c0 .031.037.047.06.025l4.994-5.064a.034.034 0 01.024-.01l2.603-.003c.03 0 .046.037.025.06l-8.118 8.41a.034.034 0 01-.049 0l-1.529-1.55a.036.036 0 01-.01-.026L2.143.074A.035.035 0 002.104.04C.976.185.086 1.131 0 2.294v5.972l.011 8.9a2.48 2.48 0 001.937 2.424h14.974c1.15-.199 2.034-1.224 2.032-2.448l-.003-2.873a.035.035 0 00-.035-.036zM66.47 3.682l.01 7.895-2.104-7.892-2.557.003.017 13.19 1.834-.003-.012-9.553 2.55 9.55 2.094-.004-.016-13.188-1.816.002zm-23.33.031l-1.378 9.366-1.513-9.362-2.835.003.017 13.19 1.779-.003-.012-9.327 1.532 9.325 1.927-.003 1.396-9.46.012 9.458 1.928-.002-.017-13.19-2.835.005h-.001zm33.133-.043l-1.946.002-1.549 6.013-1.564-6.009-2.131.003 2.587 8.814.005 4.371 2.039-.003-.006-4.37 2.565-8.821zm-20.44.026l-2.058 13.192 1.871-.003.35-2.393 2.501-.003.355 2.392 2.057-.003-2.092-13.186-2.983.004zm.42 9.005l.974-6.67.99 6.668-1.964.002zm-5.793-8.998l-3.002.004.017 13.189 2.038-.003-.006-4.955.964-.002c2.038-.002 3.037-1.153 3.035-3.263l-.003-1.715c-.002-2.11-1.005-3.258-3.043-3.255zm.008 6.35h-.964L49.5 5.589l.964-.001c.648-.001 1.001.3 1.002 1.242l.003 1.978c.001.942-.35 1.245-1 1.245z"></path></svg>
+    </span>
+    <div class="brand-divider"></div>
+    <span class="brand-title">Monetização &mdash; Debriefing Squads</span>
+  </div>
+  <nav>
+    <a href="#glossario">MRR vs TCV</a>
+    <a href="#panorama">Panorama</a>
+    <a href="#squads">Squads</a>
+    <a href="#reunioes">Reuniões</a>
+    <a href="#meta">Meta 30K</a>
+    <a href="#plano">Plano de Ação</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Debriefing Interno &middot; Junho 2026</div>
+    <h1 class="hero-title">O próximo passo<br>da monetização.</h1>
+    <p class="hero-subtitle">Diagnóstico consolidado das squads Billions, Invictus e Exclusive — funil 2026, MRR vs TCV separados, meta de R$ 30K de MRR novo/mês (EXECUTAR) e plano de ação por squad.</p>
+  </div>
+
+  <!-- GLOSSÁRIO MRR vs TCV -->
+  <section id="glossario">
+    <div class="section-header">
+      <div class="eyebrow">Leitura correta</div>
+      <h2 class="section-title">MRR não é<br>TCV.</h2>
+      <p class="section-desc">Fonte: planilha BASE ATIVA (547 linhas) + Cockpit Flow. Cada métrica usa uma coluna específica — não misturar.</p>
+    </div>
+
+    <div class="content-card legend-box">
+      <dl class="legend-grid">
+        <div class="legend-item">
+          <dt>Coluna Executar</dt>
+          <dd><strong style="color:var(--text-primary);">MRR/mês</strong> — fee recorrente do produto EXECUTAR. Ex.: R$ 4.376/mês no contrato.</dd>
+        </div>
+        <div class="legend-item">
+          <dt>Colunas Saber + Ter</dt>
+          <dd><strong style="color:var(--text-primary);">TCV pontual</strong> — projetos únicos (diagnóstico, implementação). Não entra na meta de MRR.</dd>
+        </div>
+        <div class="legend-item">
+          <dt>Coluna Total TCV</dt>
+          <dd><strong style="color:var(--text-primary);">Valor total do deal</strong> — Executar × Booking + Saber + Ter. Ex.: R$ 4.376 × 12 = R$ 52.512 de TCV.</dd>
+        </div>
+        <div class="legend-item">
+          <dt>Cockpit — Fee</dt>
+          <dd><strong style="color:var(--text-primary);">MRR base da carteira</strong> — o que o cliente já paga hoje. R$ 1,75M = base existente, não expansão.</dd>
+        </div>
+        <div class="legend-item">
+          <dt>Oportunidade</dt>
+          <dd><strong style="color:var(--text-primary);">1 linha na planilha</strong> com data de oportunidade. 117 em 2026 (jan–mai) = 23,4/mês.</dd>
+        </div>
+        <div class="legend-item">
+          <dt>MRR novo/mês</dt>
+          <dd><strong style="color:var(--text-primary);">Soma Executar dos fechados ÷ meses</strong> — ritmo de expansão recorrente. Jan–mai: R$ 15,8K/mês.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- PANORAMA -->
+  <section id="panorama">
+    <div class="section-header">
+      <div class="eyebrow">Panorama 2026</div>
+      <h2 class="section-title">O que os dados<br>mostram hoje.</h2>
+      <p class="section-desc"><strong style="color:var(--text-primary);">117 oportunidades</strong> (jan–mai/2026 · 23,4/mês) · <strong style="color:var(--text-primary);">34 fechamentos</strong> (qualquer produto) · <strong style="color:var(--text-primary);">18 com EXECUTAR</strong> gerando MRR novo.</p>
+    </div>
+
+    <div class="deliverables-grid">
+      <div class="deliverable-card active">
+        <div class="deliverable-num">117</div>
+        <div class="deliverable-name">Oportunidades</div>
+        <div class="deliverable-sub">23,4/mês · jan–mai/26</div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">34</div>
+        <div class="deliverable-name">Fechamentos</div>
+        <div class="deliverable-sub">6,8/mês · SABER+TER+EXE</div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">18</div>
+        <div class="deliverable-name">Fech. EXECUTAR</div>
+        <div class="deliverable-sub">3,6/mês · geram MRR</div>
+      </div>
+      <div class="deliverable-card warn">
+        <div class="deliverable-num">37</div>
+        <div class="deliverable-name">Pipeline Aberto</div>
+        <div class="badge badge-warn">A converter</div>
+      </div>
+    </div>
+
+    <div class="deliverables-grid" style="margin-top: 14px;">
+      <div class="deliverable-card active">
+        <div class="deliverable-num">R$ 15,8K</div>
+        <div class="deliverable-name">MRR novo/mês</div>
+        <div class="deliverable-sub">Coluna Executar ÷ 5 meses</div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">R$ 828K</div>
+        <div class="deliverable-name">TCV fechado</div>
+        <div class="deliverable-sub">Coluna Total TCV · acumulado</div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">R$ 4.376</div>
+        <div class="deliverable-name">Ticket MRR</div>
+        <div class="deliverable-sub">Média col. Executar</div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-num">29,1%</div>
+        <div class="deliverable-name">Conversão</div>
+        <div class="deliverable-sub">Win rate 42,5% vs Drop</div>
+      </div>
+    </div>
+
+    <div class="content-card" style="margin-top: 20px;">
+      <div class="content-card-label">Funil comercial &mdash; 2026</div>
+      <div class="content-card-title">De oportunidade a fechamento.</div>
+      <div class="funnel" style="margin-top: 8px;">
+        <div class="funnel-row">
+          <div class="funnel-label">Total oportunidades</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%">117</div></div>
+          <div class="funnel-pct">100%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Agendar reunião</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:8.5%">10</div></div>
+          <div class="funnel-pct">8,5%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Reunião agendada</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:8.5%">10</div></div>
+          <div class="funnel-pct">8,5%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Em follow</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:11.1%">13</div></div>
+          <div class="funnel-pct">11,1%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Fechado / Aceito</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:29.1%">34</div></div>
+          <div class="funnel-pct">29,1%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Drop</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:39.3%; opacity:0.65">46</div></div>
+          <div class="funnel-pct">39,3%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Ritmo mensal &mdash; jan a mai/2026</div>
+      <div class="content-card-title">Volume e receita recorrente.</div>
+      <div class="mix-row">
+        <div class="mix-chip"><strong>23,4</strong><span>opps / mês</span></div>
+        <div class="mix-chip"><strong>6,8</strong><span>fechamentos / mês</span></div>
+        <div class="mix-chip"><strong>3,6</strong><span>EXECUTAR / mês</span></div>
+        <div class="mix-chip"><strong>R$ 15,8K</strong><span>MRR novo / mês</span></div>
+      </div>
+      <p class="content-card-desc" style="margin-bottom: 16px;">
+        <strong style="color:var(--text-primary);">Importante:</strong> dos 34 fechamentos, <strong style="color:var(--text-primary);">16 são só SABER/TER</strong> (TCV pontual, sem MRR). Só 18 linhas têm valor na coluna Executar. TCV acumulado fechado: <strong style="color:var(--text-primary);">R$ 828K</strong> (inclui projetos pontuais + contratos EXECUTAR × meses).
+      </p>
+      <p class="content-card-desc" style="margin-bottom:0;">
+        Tendência de volume: 26 opps (jan) &rarr; 19 opps (mai). Histórico completo da planilha: <strong style="color:var(--text-primary);">547 oportunidades</strong> (430 em 2025 + 117 em 2026).
+      </p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- SQUADS -->
+  <section id="squads">
+    <div class="section-header">
+      <div class="eyebrow">Comparativo Squads</div>
+      <h2 class="section-title">Três squads.<br>Três ritmos.</h2>
+      <p class="section-desc">Billions gera mais volume. Invictus converte melhor. Exclusive tem o maior ticket — cada squad precisa de uma alavanca diferente.</p>
+    </div>
+
+    <div class="plans-grid">
+      <article class="plan-card featured">
+        <div class="plan-card-label">Billions &mdash; Ariel</div>
+        <div class="plan-card-title">Motor de volume</div>
+        <div class="plan-card-sub">Coord. Ariel: 21 opps &middot; 67 clientes &middot; MRR base R$ 460K</div>
+        <div class="plan-price">52</div>
+        <div class="plan-period">opps 2026 &middot; 10,4/mês &middot; conv. 26,9%</div>
+        <ul class="plan-features">
+          <li><span class="icon">&#10003;</span> Weekly de expansão estruturada</li>
+          <li><span class="icon">&#10003;</span> Diagnóstico antes de vender (não só SDR)</li>
+          <li><span class="icon">&#10003;</span> MRR novo fechado: <strong>R$ 20,4K/mês</strong> (7 EXECUTAR)</li>
+          <li><span class="icon">&#10003;</span> TCV fechado: R$ 234K (col. Total TCV)</li>
+          <li><span class="warn">&#9888;</span> 23 drops — qualificar timing antes de registrar</li>
+        </ul>
+      </article>
+
+      <article class="plan-card invictus">
+        <div class="plan-card-label">Invictus &mdash; Thainá</div>
+        <div class="plan-card-title">Melhor conversão</div>
+        <div class="plan-card-sub">Coord. Thainá: 5 opps &middot; 85 clientes &middot; MRR base R$ 634K</div>
+        <div class="plan-price">31,4%</div>
+        <div class="plan-period">conv. &middot; 51 opps &middot; 10,2/mês</div>
+        <ul class="plan-features">
+          <li><span class="icon">&#10003;</span> Diagnóstico profundo (cliente oculto)</li>
+          <li><span class="icon">&#10003;</span> Retenção antes de down-sell</li>
+          <li><span class="icon">&#10003;</span> MRR novo fechado: <strong>R$ 15,5K/mês</strong> (7 EXECUTAR)</li>
+          <li><span class="icon">&#10003;</span> TCV fechado: R$ 179K (col. Total TCV)</li>
+          <li><span class="warn">&#9888;</span> Baixo volume de geração por coordenação</li>
+        </ul>
+      </article>
+
+      <article class="plan-card exclusive">
+        <div class="plan-card-label">Exclusive</div>
+        <div class="plan-card-title">Alto ticket</div>
+        <div class="plan-card-sub">31 clientes &middot; MRR base R$ 565K &middot; ticket base R$ 18,8K</div>
+        <div class="plan-price">13</div>
+        <div class="plan-period">opps &middot; 2,6/mês &middot; conv. 30,8%</div>
+        <ul class="plan-features">
+          <li><span class="icon">&#10003;</span> Deals grandes (Eduzz fee R$ 53K base Cockpit)</li>
+          <li><span class="icon">&#10003;</span> MRR novo fechado: <strong>R$ 42,8K/mês</strong> (4 EXECUTAR)</li>
+          <li><span class="icon">&#10003;</span> TCV fechado: <strong>R$ 415K</strong> (col. Total TCV)</li>
+          <li><span class="warn">&#9888;</span> Menor volume — depende de contas Large</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="content-card" style="margin-top: 20px;">
+      <div class="content-card-label">Funil por squad</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Squad</th>
+              <th>Total</th>
+              <th>Agendar</th>
+              <th>Reunião</th>
+              <th>Follow</th>
+              <th>Fechado</th>
+              <th>Drop</th>
+              <th>Conv.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Billions</strong></td>
+              <td class="num">52</td>
+              <td>5</td>
+              <td>6</td>
+              <td>4</td>
+              <td class="num">14</td>
+              <td>23</td>
+              <td class="num">26,9%</td>
+            </tr>
+            <tr>
+              <td><strong>Invictus</strong></td>
+              <td class="num">51</td>
+              <td>4</td>
+              <td>3</td>
+              <td>8</td>
+              <td class="num">16</td>
+              <td>17</td>
+              <td class="num">31,4%</td>
+            </tr>
+            <tr>
+              <td><strong>Exclusive</strong></td>
+              <td class="num">13</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td class="num">4</td>
+              <td>5</td>
+              <td class="num">30,8%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Fechamentos 2026 &mdash; MRR vs TCV por squad</div>
+      <div class="content-card-desc" style="margin-bottom: 20px;">MRR = soma coluna <strong style="color:var(--text-primary);">Executar</strong> (fee/mês). TCV = soma coluna <strong style="color:var(--text-primary);">Total TCV</strong> (valor total do contrato).</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Squad</th>
+              <th>Fechados</th>
+              <th>Com EXECUTAR</th>
+              <th>MRR novo/mês</th>
+              <th>Ticket MRR</th>
+              <th>TCV fechado</th>
+              <th>Opps/mês</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Billions</strong></td>
+              <td class="num">14</td>
+              <td>7</td>
+              <td class="num">R$ 20,4K</td>
+              <td>R$ 2.915</td>
+              <td class="muted">R$ 234K TCV</td>
+              <td>10,4</td>
+            </tr>
+            <tr>
+              <td><strong>Invictus</strong></td>
+              <td class="num">16</td>
+              <td>7</td>
+              <td class="num">R$ 15,5K</td>
+              <td>R$ 2.220</td>
+              <td class="muted">R$ 179K TCV</td>
+              <td>10,2</td>
+            </tr>
+            <tr>
+              <td><strong>Exclusive</strong></td>
+              <td class="num">4</td>
+              <td>4</td>
+              <td class="num">R$ 42,8K</td>
+              <td>R$ 10.706</td>
+              <td class="muted">R$ 415K TCV</td>
+              <td>2,6</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td class="num">34</td>
+              <td>18</td>
+              <td class="num">R$ 78,8K*</td>
+              <td>R$ 4.376</td>
+              <td class="muted">R$ 828K TCV</td>
+              <td>23,4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="content-card-desc" style="margin-top: 16px; margin-bottom: 0; font-size: 12px;">* R$ 78,8K = soma acumulada de MRR se todos os EXECUTAR fechados estivessem ativos juntos. Ritmo real de expansão: <strong style="color:var(--text-primary);">R$ 15,8K/mês</strong> (÷ 5 meses).</p>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Cockpit &mdash; MRR base da carteira (fee existente)</div>
+      <div class="content-card-desc" style="margin-bottom: 20px;">Não confundir com expansão. São os <strong style="color:var(--text-primary);">186 clientes EXECUTAR ativos</strong> e o fee que já pagam hoje.</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Squad</th>
+              <th>Clientes</th>
+              <th>MRR base (fee)</th>
+              <th>Ticket fee médio</th>
+              <th>Top MRR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Invictus</strong></td>
+              <td class="num">85</td>
+              <td class="num">R$ 634K</td>
+              <td>R$ 7.456</td>
+              <td class="muted">Primeset R$ 15,8K &middot; CBN&amp;D R$ 14,9K</td>
+            </tr>
+            <tr>
+              <td><strong>Billions</strong></td>
+              <td class="num">67</td>
+              <td class="num">R$ 460K</td>
+              <td>R$ 6.865</td>
+              <td class="muted">Beauty Labs R$ 23,6K &middot; Kelldrín R$ 15,7K</td>
+            </tr>
+            <tr>
+              <td><strong>Exclusive</strong></td>
+              <td class="num">31</td>
+              <td class="num">R$ 565K</td>
+              <td>R$ 18.846</td>
+              <td class="muted">Eduzz R$ 53K &middot; XP R$ 44K</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- REUNIÕES -->
+  <section id="reunioes">
+    <div class="section-header">
+      <div class="eyebrow">Reuniões de Coordenação</div>
+      <h2 class="section-title">O que cada ACC<br>está fazendo.</h2>
+      <p class="section-desc">Weekly Expansão (Ariel, 27/mai) vs Monetização Coord. Thainá (02/jun) — dois modelos complementares que precisam convergir.</p>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Weekly Expansão &mdash; Coord. Ariel</div>
+      <div class="content-card-title">Modelo ofensivo: preparar terreno antes de vender.</div>
+      <ul class="scope-list">
+        <li><span class="icon">&#10003;</span> Pivot SDR &rarr; Diagnóstico Comercial completo + chatbot (Fenix / Marielle)</li>
+        <li><span class="icon">&#10003;</span> Plano Fenix em 4 fases: reconstruir valor &rarr; diagnosticar &rarr; preparar &rarr; ofertar</li>
+        <li><span class="icon">&#10003;</span> Comunicação gradual — plantar sementes em check-ins quinzenais/mensais</li>
+        <li><span class="icon">&#10003;</span> Benchmarks de mercado (Colcase, Stalin) antes de propor solução</li>
+        <li><span class="icon">&#10003;</span> Tarefas no Ekyte com cronograma por fase</li>
+        <li><span class="arrow">&#8594;</span> Modelo e-commerce: implementação + contrato recorrente de manutenção (Dybike)</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Monetização &mdash; Coord. Thainá</div>
+      <div class="content-card-title">Modelo defensivo: retenção + fechamento de pipeline.</div>
+      <ul class="scope-list">
+        <li><span class="icon">&#10003;</span> Retenção ativa — conversa para reverter risco de queda (copy/design interno)</li>
+        <li><span class="icon">&#10003;</span> Pernambuco Química: cliente oculto + proposta SLA (não copiar modelo PG)</li>
+        <li><span class="icon">&#10003;</span> Freeway: evitar down-sell — CRM semidedicado + SEO no lugar de web/60 dias</li>
+        <li><span class="warn">&#9888;</span> Five Cred: CRM falhou, cliente questiona multa — prioridade retenção</li>
+        <li><span class="warn">&#9888;</span> Fibralink sem retorno &middot; Techmax e DPONET para fechar até fim de junho</li>
+        <li><span class="arrow">&#8594;</span> Veloca: auditoria CRM + SDRA com precificação ajustada (sem POC 30 dias grátis)</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- META 30K -->
+  <section id="meta">
+    <div class="section-header">
+      <div class="eyebrow">Meta Estratégica</div>
+      <h2 class="section-title">Funil claro<br>até R$ 30K.</h2>
+      <p class="section-desc">Meta = <strong style="color:var(--text-primary);">R$ 30.000 de MRR novo/mês</strong> (coluna Executar). Funil só de oportunidades <strong style="color:var(--text-primary);">EXECUTAR</strong> — ticket médio R$ 4.376/mês = <strong style="color:var(--text-primary);">7 vendas/mês</strong>.</p>
+    </div>
+
+    <div class="content-card" style="margin-bottom: 20px;">
+      <div class="content-card-label">Hoje vs meta &mdash; jan a mai/2026</div>
+      <div class="content-card-title">Onde estamos no funil EXECUTAR.</div>
+      <div class="funnel-pipeline">
+        <div class="funnel-step">
+          <div class="funnel-step-num">15,4</div>
+          <div class="funnel-step-label">Opps EXECUTAR / mês</div>
+        </div>
+        <div class="funnel-arrow">&#8594;</div>
+        <div class="funnel-step">
+          <div class="funnel-step-num">8,0</div>
+          <div class="funnel-step-label">Reuniões / mês</div>
+        </div>
+        <div class="funnel-arrow">&#8594;</div>
+        <div class="funnel-step">
+          <div class="funnel-step-num">3,6</div>
+          <div class="funnel-step-label">Vendas EXECUTAR / mês</div>
+        </div>
+        <div class="funnel-arrow">&#8594;</div>
+        <div class="funnel-step result">
+          <div class="funnel-step-num">R$ 15,8K</div>
+          <div class="funnel-step-label">MRR novo / mês</div>
+        </div>
+      </div>
+      <p class="funnel-rates">Taxas reais 2026: opp&rarr;reunião <strong>52%</strong> &middot; reunião&rarr;venda <strong>45%</strong> &middot; opp&rarr;venda <strong>23%</strong> &middot; Gap para meta: <strong>+R$ 14,2K MRR/mês</strong></p>
+    </div>
+
+    <div class="section-header" style="margin-bottom: 24px;">
+      <div class="eyebrow">3 cenários</div>
+      <h2 class="section-title" style="font-size: clamp(24px, 4vw, 36px);">Opps &rarr; Reuniões &rarr; Vendas &rarr; MRR.</h2>
+      <p class="section-desc">Mesma meta final em todos: <strong style="color:var(--text-primary);">7 vendas EXECUTAR/mês = R$ 30K MRR</strong>. O que muda é a eficiência do funil.</p>
+    </div>
+
+    <div class="plans-grid">
+
+      <article class="plan-card">
+        <span class="scenario-tag hist">Cenário 1 &mdash; Histórico</span>
+        <div class="plan-card-title">Taxas de jan–mai/26</div>
+        <div class="plan-card-sub">Opp&rarr;venda 23% &middot; Reunião&rarr;venda 45%</div>
+        <div class="funnel-pipeline">
+          <div class="funnel-step">
+            <div class="funnel-step-num">30</div>
+            <div class="funnel-step-label">Opps EXEC / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">16</div>
+            <div class="funnel-step-label">Reuniões / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">7</div>
+            <div class="funnel-step-label">Vendas / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step result">
+            <div class="funnel-step-num">30K</div>
+            <div class="funnel-step-label">MRR / mês</div>
+          </div>
+        </div>
+        <p class="funnel-rates">Precisa <strong>dobrar</strong> opps EXECUTAR (15&rarr;30) e reuniões (8&rarr;16). Cenário exige mais volume.</p>
+      </article>
+
+      <article class="plan-card invictus">
+        <span class="scenario-tag ref">Cenário 2 &mdash; Referência V4</span>
+        <div class="plan-card-title">Conv. EXECUTAR 50%</div>
+        <div class="plan-card-sub">Benchmark Farmer &middot; opp&rarr;reunião 75%</div>
+        <div class="funnel-pipeline">
+          <div class="funnel-step">
+            <div class="funnel-step-num">14</div>
+            <div class="funnel-step-label">Opps EXEC / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">11</div>
+            <div class="funnel-step-label">Reuniões / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">7</div>
+            <div class="funnel-step-label">Vendas / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step result">
+            <div class="funnel-step-num">30K</div>
+            <div class="funnel-step-label">MRR / mês</div>
+          </div>
+        </div>
+        <p class="funnel-rates">Menos opps, mais conversão. Exige <strong>qualificação rigorosa</strong> e reunião em 3 de cada 4 opps.</p>
+      </article>
+
+      <article class="plan-card recommended">
+        <span class="scenario-tag cons">Cenário 3 &mdash; Meta operacional</span>
+        <div class="plan-card-title">Conv. EXECUTAR 40%</div>
+        <div class="plan-card-sub">Meio-termo realista &middot; opp&rarr;reunião 68%</div>
+        <div class="funnel-pipeline">
+          <div class="funnel-step">
+            <div class="funnel-step-num">18</div>
+            <div class="funnel-step-label">Opps EXEC / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">12</div>
+            <div class="funnel-step-label">Reuniões / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step">
+            <div class="funnel-step-num">7</div>
+            <div class="funnel-step-label">Vendas / mês</div>
+          </div>
+          <div class="funnel-arrow">&#8594;</div>
+          <div class="funnel-step result">
+            <div class="funnel-step-num">30K</div>
+            <div class="funnel-step-label">MRR / mês</div>
+          </div>
+        </div>
+        <p class="funnel-rates"><strong>Recomendado.</strong> +18% opps vs hoje, conv. sobe de 23%&rarr;40%. Equilibra volume e eficiência.</p>
+      </article>
+
+    </div>
+
+    <div class="content-card" style="margin-top: 20px;">
+      <div class="content-card-label">Meta por squad &mdash; Cenário 3 (operacional 40%)</div>
+      <div class="content-card-title">Quanto cada squad entrega por mês.</div>
+      <div class="content-card-desc">Distribuição proporcional ao volume histórico de opps EXECUTAR (Billions 46% &middot; Invictus 39% &middot; Exclusive 14%). Hoje vs meta:</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Squad</th>
+              <th>Opps EXEC hoje/m</th>
+              <th>Meta opps/m</th>
+              <th>Reuniões hoje/m</th>
+              <th>Meta reuniões/m</th>
+              <th>Vendas hoje/m</th>
+              <th>Meta vendas/m</th>
+              <th>Meta MRR/m</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Billions</strong></td>
+              <td class="muted">7,0</td>
+              <td class="num">9</td>
+              <td class="muted">3,6</td>
+              <td class="num">7</td>
+              <td class="muted">1,4</td>
+              <td class="num">3</td>
+              <td class="num">~R$ 13K</td>
+            </tr>
+            <tr>
+              <td><strong>Invictus</strong></td>
+              <td class="muted">6,0</td>
+              <td class="num">8</td>
+              <td class="muted">3,4</td>
+              <td class="num">6</td>
+              <td class="muted">1,4</td>
+              <td class="num">3</td>
+              <td class="num">~R$ 13K</td>
+            </tr>
+            <tr>
+              <td><strong>Exclusive</strong></td>
+              <td class="muted">2,2</td>
+              <td class="num">3</td>
+              <td class="muted">1,0</td>
+              <td class="num">3</td>
+              <td class="muted">0,8</td>
+              <td class="num">1</td>
+              <td class="num">~R$ 4K</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td class="muted">15,4</td>
+              <td class="num">18</td>
+              <td class="muted">8,0</td>
+              <td class="num">12</td>
+              <td class="muted">3,6</td>
+              <td class="num">7</td>
+              <td class="num">R$ 30K</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Comparativo por squad &mdash; 3 cenários</div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Squad</th>
+              <th colspan="3" style="text-align:center;border-bottom:1px solid var(--line);">Histórico (30 opps total)</th>
+              <th colspan="3" style="text-align:center;border-bottom:1px solid var(--line);">Referência 50% (14 opps)</th>
+              <th colspan="3" style="text-align:center;border-bottom:1px solid var(--line);">Operacional 40% (18 opps)</th>
+            </tr>
+            <tr>
+              <th></th>
+              <th>Opps</th><th>Reuniões</th><th>Vendas</th>
+              <th>Opps</th><th>Reuniões</th><th>Vendas</th>
+              <th>Opps</th><th>Reuniões</th><th>Vendas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Billions</strong></td>
+              <td>14</td><td>7</td><td class="num">3</td>
+              <td>6</td><td>5</td><td class="num">3</td>
+              <td class="num">9</td><td class="num">7</td><td class="num">3</td>
+            </tr>
+            <tr>
+              <td><strong>Invictus</strong></td>
+              <td>12</td><td>6</td><td class="num">3</td>
+              <td>5</td><td>4</td><td class="num">3</td>
+              <td class="num">8</td><td class="num">6</td><td class="num">3</td>
+            </tr>
+            <tr>
+              <td><strong>Exclusive</strong></td>
+              <td>4</td><td>2</td><td class="num">1</td>
+              <td>2</td><td>2</td><td class="num">1</td>
+              <td class="num">3</td><td class="num">3</td><td class="num">1</td>
+            </tr>
+            <tr>
+              <td><strong>Total/mês</strong></td>
+              <td class="num">30</td><td class="num">16</td><td class="num">7</td>
+              <td class="num">14</td><td class="num">11</td><td class="num">7</td>
+              <td class="num">18</td><td class="num">12</td><td class="num">7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="content-card-desc" style="margin-top: 16px; margin-bottom: 0; font-size: 12px;">Valores = média mensal por squad. <strong style="color:var(--text-primary);">Opp EXECUTAR</strong> = oportunidade com produto recorrente (SDR, Social, Assessoria, Aumento de escopo etc.) ou coluna Executar preenchida. <strong style="color:var(--text-primary);">Reunião</strong> = status Reunião Agendada, Em Follow ou Fechado.</p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- PLANO DE AÇÃO -->
+  <section id="plano">
+    <div class="section-header">
+      <div class="eyebrow">Plano de Ação</div>
+      <h2 class="section-title">O que cada squad<br>precisa fazer.</h2>
+      <p class="section-desc">Ações concretas para os próximos 30–60 dias. Replicar o que funciona, corrigir gaps e convergir no ritmo de 30K MRR.</p>
+    </div>
+
+    <!-- BILLIONS -->
+    <div class="content-card">
+      <div class="content-card-label">01 &mdash; Billions (Ariel)</div>
+      <div class="content-card-title">Manter volume. Melhorar qualificação.</div>
+      <p class="content-card-desc">Continuar liderando geração de oportunidades, mas reduzir os 23 drops com critério de timing antes de registrar no Cockpit.</p>
+      <ul class="scope-list">
+        <li><span class="arrow">&#8594;</span> <strong>Instituir weekly de expansão</strong> como padrão — manter pauta Fenix (4 fases) para todos os clientes Tier Medium+</li>
+        <li><span class="arrow">&#8594;</span> <strong>Checklist de qualificação</strong> antes de registrar oportunidade: LT, Score, timing verbalizado pelo coord, produto alinhado à régua</li>
+        <li><span class="arrow">&#8594;</span> <strong>Replicar modelo Marielle</strong>: diagnóstico comercial + chatbot como entrada (não SDR isolado)</li>
+        <li><span class="arrow">&#8594;</span> <strong>Converter pipeline aberto</strong>: 6 reuniões agendadas + 4 em follow = meta 4 fechamentos em jun/jul</li>
+        <li><span class="arrow">&#8594;</span> <strong>Meta squad (Cen. 3):</strong> 9 opps EXEC/m &middot; 7 reuniões/m &middot; 3 vendas/m &middot; +R$ 13K MRR</li>
+        <li><span class="arrow">&#8594;</span> <strong>Priorizar:</strong> Nordplast, Revinte, Samech, OUTMAT, Fiberwan — pipeline quente em maio</li>
+      </ul>
+    </div>
+
+    <!-- INVICTUS -->
+    <div class="content-card">
+      <div class="content-card-label">02 &mdash; Invictus (Thainá)</div>
+      <div class="content-card-title">Escalar volume sem perder conversão.</div>
+      <p class="content-card-desc">Melhor taxa de conversão (31,4%). Gap principal: Thainá gera apenas 5 opps vs 21 da Ariel. Delegar geração para PMs/AMs como na Billions.</p>
+      <ul class="scope-list">
+        <li><span class="arrow">&#8594;</span> <strong>Retenção primeiro:</strong> Five Cred (CRM) e Freeway (down-sell) — resolver antes de nova monetização</li>
+        <li><span class="arrow">&#8594;</span> <strong>Fechamentos junho:</strong> DPONET + Techmax CRM Marketing — deadline fim do mês</li>
+        <li><span class="arrow">&#8594;</span> <strong>Pernambuco Química:</strong> alinhar Denis, montar proposta SLA + estruturação comercial (não replicar PG)</li>
+        <li><span class="arrow">&#8594;</span> <strong>Invictus interno:</strong> definir responsável dedicado (Denis vs Thiago) — evitar dependência de uma pessoa</li>
+        <li><span class="arrow">&#8594;</span> <strong>Weekly de expansão</strong> — copiar modelo Ariel com PMs da carteira (Ueliton, Jefferson, Melissa)</li>
+        <li><span class="arrow">&#8594;</span> <strong>Meta squad (Cen. 3):</strong> 8 opps EXEC/m &middot; 6 reuniões/m &middot; 3 vendas/m &middot; +R$ 13K MRR</li>
+        <li><span class="arrow">&#8594;</span> <strong>Cockpit proativo:</strong> Marcelo — meta 3 novas oportunidades/semana registradas com próximo passo + data</li>
+      </ul>
+    </div>
+
+    <!-- EXCLUSIVE -->
+    <div class="content-card">
+      <div class="content-card-label">03 &mdash; Exclusive</div>
+      <div class="content-card-title">Menos volume. Mais ticket.</div>
+      <p class="content-card-desc">Ticket médio R$ 18,8K — cada deal vale 4–6x um EXECUTAR padrão. Foco em contas Large/Enterprise com abordagem consultiva.</p>
+      <ul class="scope-list">
+        <li><span class="arrow">&#8594;</span> <strong>XP Empresas</strong> (R$ 48K TCV, em follow) — prioridade #1 de fechamento junho</li>
+        <li><span class="arrow">&#8594;</span> <strong>Pipeline consultivo:</strong> POC estruturada para Large (não POC 30 dias grátis SDRA)</li>
+        <li><span class="arrow">&#8594;</span> <strong>Aumento de escopo</strong> como produto principal — 60% de conversão no funil 2026</li>
+        <li><span class="arrow">&#8594;</span> <strong>Meta squad (Cen. 3):</strong> 3 opps EXEC/m &middot; 3 reuniões/m &middot; 1 venda/m &middot; +R$ 4K MRR</li>
+      </ul>
+    </div>
+
+    <!-- FARMER / PROCESSO -->
+    <div class="content-card">
+      <div class="content-card-label">04 &mdash; Farmer &amp; Processo (transversal)</div>
+      <div class="content-card-title">Rotina que escala os três squads.</div>
+      <ul class="scope-list">
+        <li><span class="icon">&#10003;</span> <strong>Account Planning semanal</strong> Farmer &times; Coord — lista priorizada LT + produto + próximo passo + data</li>
+        <li><span class="icon">&#10003;</span> <strong>Cockpit obrigatório</strong> — se não está registrado, não existiu. Toda reunião, proposta e follow-up</li>
+        <li><span class="icon">&#10003;</span> <strong>Conversa de Transição</strong> após todo SABER antes de apresentar proposta</li>
+        <li><span class="icon">&#10003;</span> <strong>SDRA:</strong> migrar de POC 30 dias grátis para pós-pago ou 100% variável</li>
+        <li><span class="icon">&#10003;</span> <strong>Priorizar bundles validados:</strong> Geração de Demanda, Presença Digital, Estrutura Comercial</li>
+        <li><span class="icon">&#10003;</span> <strong>Janela de Ouro (LT &lt; 4m):</strong> Social, Mídia, Landing, Réguas — maior probabilidade de conversão</li>
+      </ul>
+    </div>
+
+    <!-- CRONOGRAMA -->
+    <div class="content-card">
+      <div class="content-card-label">Cronograma &mdash; 30 dias</div>
+      <div class="content-card-title">Próximas 4 semanas.</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Sem. 1</div>
+          <div>
+            <div class="timeline-title">Retenção + pipeline quente</div>
+            <div class="timeline-desc">Five Cred e Freeway (Invictus) &middot; Fechar DPONET e Techmax &middot; Converter 5 reuniões agendadas (Billions + Invictus) &middot; XP Empresas follow (Exclusive)</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Sem. 2</div>
+          <div>
+            <div class="timeline-title">Diagnósticos e propostas</div>
+            <div class="timeline-desc">Pernambuco Química com Denis (proposta SLA) &middot; Veloca auditoria CRM + SDRA reprecificado &middot; Invictus: definir responsável dedicado</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Sem. 3</div>
+          <div>
+            <div class="timeline-title">Weekly expansão em todas as squads</div>
+            <div class="timeline-desc">Implementar ACC semanal Invictus e Exclusive no modelo Ariel &middot; Account Planning com lista LT + produto por cliente &middot; Meta: +8 oportunidades novas registradas</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Sem. 4</div>
+          <div>
+            <div class="timeline-title">Review + ajuste de meta</div>
+            <div class="timeline-desc">Medir: opps geradas, reuniões realizadas, fechamentos, MRR EXECUTAR novo &middot; Comparar vs meta 30K &middot; Ajustar qualificação e volume por squad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METAS CONSOLIDADAS -->
+    <div class="content-card">
+      <div class="content-card-label">Metas consolidadas &mdash; Jun/Jul 2026</div>
+      <div class="mix-row">
+        <div class="mix-chip"><strong>18</strong><span>opps EXEC / mês</span></div>
+        <div class="mix-chip"><strong>12</strong><span>reuniões / mês</span></div>
+        <div class="mix-chip"><strong>7</strong><span>vendas EXEC / mês</span></div>
+        <div class="mix-chip"><strong>R$ 30K</strong><span>MRR novo / mês</span></div>
+      </div>
+      <ul class="scope-list" style="margin-top: 20px;">
+        <li><span class="icon">&#10003;</span> Billions: 9 opps &middot; 7 reuniões &middot; 3 vendas &middot; +R$ 13K MRR/m</li>
+        <li><span class="icon">&#10003;</span> Invictus: 8 opps &middot; 6 reuniões &middot; 3 vendas &middot; +R$ 13K MRR/m</li>
+        <li><span class="icon">&#10003;</span> Exclusive: 3 opps &middot; 3 reuniões &middot; 1 venda &middot; +R$ 4K MRR/m</li>
+        <li><span class="icon">&#10003;</span> Farmer: toda opp EXECUTAR com col. Executar + data de reunião no Cockpit</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg fill="white" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 20" style="opacity:0.5"><path fill="#fff" d="M33.023 3.575c-2.001.003-3.093 1.21-3.09 3.32l.008 6.858c.003 2.11 1.098 3.315 3.1 3.312 2-.003 3.092-1.21 3.09-3.32l-.009-6.858c-.003-2.11-1.097-3.315-3.099-3.312zm.015 11.606c-.649.001-1.057-.356-1.058-1.298l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.009 7.122c.001.942-.407 1.3-1.055 1.301zm-6.1-3.176l.002 1.884c.001.942-.406 1.282-1.055 1.283-.648 0-1.056-.338-1.058-1.28l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.002 1.413 1.927-.002-.002-1.281c-.002-2.11-1.041-3.315-3.043-3.313-2 .003-3.037 1.21-3.034 3.32l.008 6.859c.003 2.11 1.042 3.314 3.043 3.312 2.002-.003 3.038-1.21 3.035-3.32l-.002-1.752-1.927.002zM13.055 6.352L8.68 10.813c-.06.062-.017.166.067.166l4.382-.006a.096.096 0 00.096-.097l-.006-4.456c0-.087-.103-.13-.163-.068zm5.862 7.88l-2.687.004a.035.035 0 00-.035.035l.004 2.879c0 .02-.015.035-.035.035l-3.01.004a.035.035 0 01-.034-.035l-.004-2.879a.035.035 0 00-.034-.035l-8.796.012a.141.141 0 01-.14-.142l-.003-2.624v-.004a.795.795 0 01.223-.588l8.758-8.928a.035.035 0 01.025-.01l2.846-.004c.005 0 .009.001.014.003a.367.367 0 01.216.348l.01 8.677c0 .019.017.035.036.035l2.641-.004a.035.035 0 00.035-.035l-.011-8.5c-.002-1.364-1.1-2.478-2.442-2.476L4.18.016a.035.035 0 00-.034.036l.008 6.856c0 .031.037.047.06.025l4.994-5.064a.034.034 0 01.024-.01l2.603-.003c.03 0 .046.037.025.06l-8.118 8.41a.034.034 0 01-.049 0l-1.529-1.55a.036.036 0 01-.01-.026L2.143.074A.035.035 0 002.104.04C.976.185.086 1.131 0 2.294v5.972l.011 8.9a2.48 2.48 0 001.937 2.424h14.974c1.15-.199 2.034-1.224 2.032-2.448l-.003-2.873a.035.035 0 00-.035-.036zM66.47 3.682l.01 7.895-2.104-7.892-2.557.003.017 13.19 1.834-.003-.012-9.553 2.55 9.55 2.094-.004-.016-13.188-1.816.002zm-23.33.031l-1.378 9.366-1.513-9.362-2.835.003.017 13.19 1.779-.003-.012-9.327 1.532 9.325 1.927-.003 1.396-9.46.012 9.458 1.928-.002-.017-13.19-2.835.005h-.001zm33.133-.043l-1.946.002-1.549 6.013-1.564-6.009-2.131.003 2.587 8.814.005 4.371 2.039-.003-.006-4.37 2.565-8.821zm-20.44.026l-2.058 13.192 1.871-.003.35-2.393 2.501-.003.355 2.392 2.057-.003-2.092-13.186-2.983.004zm.42 9.005l.974-6.67.99 6.668-1.964.002zm-5.793-8.998l-3.002.004.017 13.189 2.038-.003-.006-4.955.964-.002c2.038-.002 3.037-1.153 3.035-3.263l-.003-1.715c-.002-2.11-1.005-3.258-3.043-3.255zm.008 6.35h-.964L49.5 5.589l.964-.001c.648-.001 1.001.3 1.002 1.242l.003 1.978c.001.942-.35 1.245-1 1.245z"></path></svg>
+  <p>V4 Company &middot; Debriefing Monetização Squads &middot; Junho 2026</p>
+</footer>
+
+</body>
+</html>
